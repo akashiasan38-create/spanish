@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b53e"/>
+      <stop offset="1" stop-color="#e29a1f"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded background -->
+  <rect width="512" height="512" rx="112" fill="#fbf6ec"/>
+  <!-- Spanish flag bands -->
+  <rect x="0" y="92"  width="512" height="86"  fill="#d6453b"/>
+  <rect x="0" y="178" width="512" height="156" fill="url(#oro)"/>
+  <rect x="0" y="334" width="512" height="86"  fill="#d6453b"/>
+  <!-- speech bubble on the gold band -->
+  <g>
+    <rect x="150" y="206" width="212" height="118" rx="30" fill="#fbf6ec"/>
+    <path d="M205 322 L205 366 L246 322 Z" fill="#fbf6ec"/>
+    <!-- ¡ñ! language motif -->
+    <g fill="#d6453b">
+      <!-- inverted exclamation -->
+      <circle cx="196" cy="241" r="9"/>
+      <rect x="189" y="256" width="14" height="40" rx="6"/>
+      <!-- letter ñ : two legs + tilde -->
+      <rect x="232" y="262" width="13" height="44" rx="5"/>
+      <rect x="232" y="262" width="44" height="13" rx="5"/>
+      <rect x="263" y="262" width="13" height="44" rx="5"/>
+      <path d="M232 246 q11 -11 22 0 q11 11 22 0" fill="none" stroke="#d6453b" stroke-width="9" stroke-linecap="round"/>
+      <!-- exclamation -->
+      <rect x="300" y="241" width="14" height="40" rx="6"/>
+      <circle cx="307" cy="296" r="9"/>
+    </g>
+  </g>
+</svg>

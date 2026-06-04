@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Entre Amigos 1 — スペイン語 課別復習テスト</title>
+
+<!-- ===== PWA ===== -->
+<meta name="theme-color" content="#d6453b">
+<meta name="description" content="総合スペイン語コース Entre Amigos 1 の課別4択復習テスト。UNIDAD 1〜12と動詞・時制を演習。">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="スペイン語復習">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="mask-icon" href="icon.svg" color="#d6453b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ec;
+    --bg2:#f4 ead8;
+    --bg2:#f4ead8;
+    --panel:#ffffff;
+    --ink:#2b2118;
+    --muted:#8a7a66;
+    --line:#e7dac3;
+    --rojo:#d6453b;       /* Spanish flag red */
+    --rojo-d:#b4382f;
+    --oro:#e8a72c;        /* Spanish flag gold */
+    --oro-d:#c98a13;
+    --rojo-soft:#fbe6e2;
+    --oro-soft:#fbf0d6;
+    --correct:#2f9e6f;
+    --correct-bg:#e4f5ec;
+    --wrong:#d6453b;
+    --wrong-bg:#fbe6e2;
+    --shadow:0 14px 40px rgba(120,80,30,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(232,167,44,.16), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(214,69,59,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    line-height:1.7;min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:30px 18px 90px;padding-top:max(30px,env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
+
+  /* Header */
+  header{margin-bottom:24px;position:relative;}
+  .kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rojo);font-weight:800;margin-bottom:8px;}
+  h1{font-family:"Fraunces",serif;font-weight:800;font-size:clamp(26px,5.4vw,40px);line-height:1.2;margin:0 0 8px;}
+  h1 .es{color:var(--rojo);}
+  .sub{color:var(--muted);font-size:14.5px;max-width:60ch;}
+  .flagbar{display:flex;height:7px;border-radius:99px;overflow:hidden;margin-top:16px;box-shadow:var(--shadow);}
+  .flagbar i{flex:1;}
+  .flagbar .r{background:var(--rojo);}
+  .flagbar .g{background:var(--oro);flex:1.4;}
+
+  /* Category list */
+  .cats{display:flex;flex-direction:column;gap:10px;margin-top:24px;}
+  .cat{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:14px;
+    padding:15px 18px;cursor:pointer;text-align:left;color:var(--ink);
+    font-family:inherit;font-size:16px;font-weight:700;width:100%;
+    transition:transform .14s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden;
+  }
+  .cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rojo);opacity:0;transition:opacity .2s;}
+  .cat:hover{transform:translateY(-2px);border-color:var(--oro);box-shadow:var(--shadow);}
+  .cat:hover::before{opacity:1;}
+  .cat .label{display:flex;flex-direction:column;gap:2px;}
+  .cat .label small{font-weight:500;color:var(--muted);font-size:12.5px;}
+  .cat .count{flex:none;font-size:12.5px;color:#fff;background:var(--rojo);font-weight:800;padding:5px 12px;border-radius:999px;}
+  .cat.full{background:linear-gradient(110deg,var(--oro-soft),var(--panel));border-color:var(--oro);}
+  .cat.full .count{background:var(--oro-d);}
+
+  /* Quiz */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+  .back{background:none;border:1.5px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 13px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:700;transition:.2s;}
+  .back:hover{color:var(--ink);border-color:var(--rojo);}
+  .scope-name{font-weight:800;font-size:14.5px;}
+  .progress-wrap{flex:1 1 100%;}
+  .bar{height:7px;border-radius:99px;background:var(--bg2);overflow:hidden;border:1px solid var(--line);}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rojo),var(--oro));transition:width .35s;}
+  .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:700;}
+  .meta .score b{color:var(--rojo);}
+
+  .card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:var(--shadow);animation:rise .32s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .qtag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo-d);background:var(--rojo-soft);border:1px solid #f3cdc6;padding:4px 11px;border-radius:99px;margin-bottom:14px;}
+  .qnum{color:var(--muted);font-weight:800;margin-right:6px;}
+  .qtext{font-size:18px;font-weight:700;line-height:1.6;margin:0 0 18px;}
+  .qtext .blank{color:var(--rojo);font-weight:800;letter-spacing:1px;}
+
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s,transform .1s;}
+  .opt:hover:not(:disabled){border-color:var(--oro);transform:translateX(3px);}
+  .opt:disabled{cursor:default;}
+  .opt .key{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1.5px solid var(--line);font-weight:800;font-size:13px;color:var(--muted);transition:.15s;}
+  .opt.correct{border-color:var(--correct);background:var(--correct-bg);}
+  .opt.correct .key{background:var(--correct);color:#fff;border-color:var(--correct);}
+  .opt.wrong{border-color:var(--wrong);background:var(--wrong-bg);}
+  .opt.wrong .key{background:var(--wrong);color:#fff;border-color:var(--wrong);}
+  .opt.dim{opacity:.5;}
+
+  .explain{margin-top:16px;border-left:3px solid var(--oro);background:var(--oro-soft);border-radius:0 12px 12px 0;padding:13px 16px;font-size:14.5px;color:#5c4a2e;animation:rise .3s ease both;}
+  .explain .verdict{font-weight:800;font-size:15px;margin-bottom:4px;display:block;}
+  .explain .verdict.ok{color:var(--correct);}
+  .explain .verdict.no{color:var(--wrong);}
+
+  .nav{display:flex;justify-content:flex-end;margin-top:20px;}
+  .next{background:var(--rojo);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.02em;transition:.18s;box-shadow:0 8px 20px rgba(214,69,59,.28);}
+  .next:hover{filter:brightness(1.05);transform:translateY(-1px);}
+  .next:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none;}
+
+  /* Result */
+  .result{text-align:center;padding:36px 22px;}
+  .result .ring{margin:0 auto 20px;}
+  .result h2{font-family:"Fraunces",serif;font-size:28px;margin:0 0 6px;}
+  .result .rscore{color:var(--muted);font-weight:700;margin-top:6px;font-size:15px;}
+  .result .grade{margin-top:16px;font-size:16px;font-weight:800;}
+  .review{margin-top:28px;text-align:left;display:flex;flex-direction:column;gap:8px;}
+  .review h3{font-size:13.5px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:0 0 4px;}
+  .rrow{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;}
+  .rrow .ic{flex:none;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px;color:#fff;}
+  .rrow .ic.ok{background:var(--correct);}
+  .rrow .ic.no{background:var(--wrong);}
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+  .btn-ghost{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 24px;font-family:inherit;font-weight:800;cursor:pointer;transition:.2s;}
+  .btn-ghost:hover{border-color:var(--rojo);}
+  .hidden{display:none !important;}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;opacity:.75;}
+  footer b{color:var(--rojo);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <header>
+      <div class="kicker">Entre Amigos 1 · Ejercicios tipo test</div>
+      <h1>総合スペイン語コース<br><span class="es">課別復習テスト</span></h1>
+      <p class="sub">出題範囲を選んでください。各問は答えを選ぶと正解と解説が表示されます。Entre Amigos 1 の UNIDAD 1〜12 と動詞・時制の問題を収録。</p>
+      <div class="flagbar"><i class="r"></i><i class="g"></i><i class="r"></i></div>
+    </header>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn">← 範囲選択へ</button>
+      <span class="scope-name" id="scopeName"></span>
+      <div class="progress-wrap">
+        <div class="bar"><i id="barFill"></i></div>
+        <div class="meta"><span id="progText"></span><span class="score">正解 <b id="scoreText">0</b></span></div>
+      </div>
+    </div>
+    <div class="card" id="card"></div>
+    <div class="nav"><button class="next" id="nextBtn" disabled>次の問題 →</button></div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card result" id="resultCard"></div>
+  </section>
+
+  <footer>ser / estar、gustar 型構文、点過去と線過去の使い分けが要。<b>¡Mucha suerte!</b></footer>
+</div>
+
+<script>
+/* DATA injected below */
+// Question bank for Entre Amigos 1 — answers determined by Spanish grammar.
+// Each entry: section (UNIDAD label), q (with ___ blank), opts[a,b,c(,d)], a (correct index 0-based), ex (short explanation in Japanese).
+const DATA = [
+/* ===== 1 - UNIDAD 1 ===== */
+{s:"UNIDAD 1", n:1, q:"A: Hola, Pedro, ¿qué tal? / B: ___.", o:["Mucho gusto","Así, así","Me llamo Luis"], a:1, ex:"¿Qué tal?（調子は？）への返答は「Así, así（まあまあ）」。"},
+{s:"UNIDAD 1", n:2, q:"A: ¿___ se dice \"chair\" en español? / B: Se dice \"silla\".", o:["Qué","Cómo","Otra"], a:1, ex:"「どう言う？」は ¿Cómo se dice...?。"},
+{s:"UNIDAD 1", n:3, q:"A: ¿Cómo se ___ \"reloj\"? / B: Erre, e, ele, o, jota. Reloj", o:["escribe","dice","pronuncia"], a:0, ex:"つづり（文字）を答えているので escribe（どう書く）。"},
+{s:"UNIDAD 1", n:4, q:"A: ¿Cómo se pronuncia \"@\"? B: Se pronuncia ___.", o:["apellido","correo","arroba"], a:2, ex:"記号 @ はスペイン語で arroba。"},
+{s:"UNIDAD 1", n:5, q:"A: Hasta luego, Laura. / B: ___, Juana.", o:["Adiós","Encantado","De nada"], a:0, ex:"別れの挨拶に対しては Adiós。"},
+{s:"UNIDAD 1", n:6, q:"A: Buenas noches, María. ¿Qué tal? / B: Bien, ¿___ tú?", o:["de","y","se"], a:1, ex:"「そちらは？」は ¿y tú?。"},
+{s:"UNIDAD 1", n:7, q:"Uno, dos, tres, ___, cinco.", o:["seis","ocho","cuatro"], a:2, ex:"3の次は cuatro（4）。"},
+{s:"UNIDAD 1", n:8, q:"A: ___. / B: De nada.", o:["Gracias","Buenos días","Buenas tardes"], a:0, ex:"De nada（どういたしまして）は Gracias への返答。"},
+{s:"UNIDAD 1", n:9, q:"A: Me llamo Ángeles, mucho gusto. / B: Yo me llamo Marcos, ___.", o:["hola","muy bien","encantado"], a:2, ex:"初対面の挨拶への返しは encantado。"},
+{s:"UNIDAD 1", n:10, q:"Dos, cuatro, seis, ocho, ___.", o:["diez","seis","siete"], a:0, ex:"偶数列。8の次は diez（10）。"},
+{s:"UNIDAD 1", n:11, q:"Nueve, ocho, siete, seis, ___, cuatro.", o:["cinco","dos","tres"], a:0, ex:"降順。6の次は cinco（5）。"},
+
+/* ===== 2 - UNIDAD 1~2 ===== */
+{s:"UNIDAD 1~2", n:1, q:"A: ¿___ es tu profesión? B: Soy peluquero.", o:["Cómo","Qué","Cuál"], a:2, ex:"選択肢から特定する「職業は何ですか」は ¿Cuál es...?。"},
+{s:"UNIDAD 1~2", n:2, q:"Marta es profesora ___ italiano.", o:["de","se","en"], a:0, ex:"「〜の先生」は profesora de。"},
+{s:"UNIDAD 1~2", n:3, q:"A: ¿De ___ eres? / B: Soy de Inglaterra.", o:["cómo","qué","dónde"], a:2, ex:"出身を聞くので ¿De dónde eres?。"},
+{s:"UNIDAD 1~2", n:4, q:"Yo ___ empleado de oficina.", o:["es","soy","son"], a:1, ex:"主語 yo の ser は soy。"},
+{s:"UNIDAD 1~2", n:5, q:"Isabel y María son ___.", o:["enfermera","enfermeros","enfermeras"], a:2, ex:"女性複数なので enfermeras。"},
+{s:"UNIDAD 1~2", n:6, q:"Quince menos once son ___.", o:["diecisiete","cuatro","dieciséis"], a:1, ex:"15 − 11 = 4（cuatro）。"},
+{s:"UNIDAD 1~2", n:7, q:"El cocinero es ___ París.", o:["a","Ø","de"], a:2, ex:"出身は ser de。"},
+{s:"UNIDAD 1~2", n:8, q:"A: ¿Cómo ___ llamas? / B: Me llamo David.", o:["me","se","te"], a:2, ex:"tú への質問は te llamas。"},
+{s:"UNIDAD 1~2", n:9, q:"Pedro y yo ___ médicos.", o:["somos","es","soy"], a:0, ex:"nosotros の ser は somos。"},
+{s:"UNIDAD 1~2", n:10, q:"Luisa es de Canadá. Es ___.", o:["Canadá","Canadiense","canadiense"], a:2, ex:"国籍の形容詞は小文字 canadiense。"},
+{s:"UNIDAD 1~2", n:11, q:"___ de quince es catorce.", o:["Después","Antes","Puntos"], a:1, ex:"15の前は14なので Antes。"},
+
+/* ===== 3 - UNIDAD 1~3 ===== */
+{s:"UNIDAD 1~3 (A)", n:1, q:"A: Hola Juana. Mira. Es mi amiga María. / B: Hola María. ¿Eres española ___?", o:["también","enfermera","encantada"], a:0, ex:"「あなたも？」は también。"},
+{s:"UNIDAD 1~3 (A)", n:2, q:"A: Hola. Soy médico. / B: ¿___? ¡Yo también!", o:["Sabes","Y tú","Ah sí"], a:2, ex:"驚き・相づちの ¿Ah sí?。"},
+{s:"UNIDAD 1~3 (A)", n:3, q:"A: Buenas tardes, ¿___? / B: Así, así.", o:["sabes","cómo te llamas","qué tal"], a:2, ex:"Así, así への問いは ¿qué tal?。"},
+{s:"UNIDAD 1~3 (A)", n:4, q:"A: ¿Cuál es la profesión ___ Paloma? / B: Es camarera.", o:["en","es","de"], a:2, ex:"「〜の職業」は profesión de。"},
+{s:"UNIDAD 1~3 (A)", n:5, q:"No tengo hermanos. Soy ___.", o:["hijo único","cincuenta","hermanos"], a:0, ex:"兄弟がいない＝hijo único（一人っ子）。"},
+{s:"UNIDAD 1~3 (A)", n:6, q:"¿___ años tienes?", o:["Cuál","Cuántos","Cómo"], a:1, ex:"年齢は ¿Cuántos años tienes?。"},
+{s:"UNIDAD 1~3 (A)", n:7, q:"Tu hermana es ___ guapa. ¿Cómo se llama?", o:["muy","tiene","mira"], a:0, ex:"形容詞を強める muy。"},
+{s:"UNIDAD 1~3 (A)", n:8, q:"A: Pepe tiene veintidós años, ¿sabes? B: ¿Ah sí? Yo ___.", o:["también","mucho gusto","encantado"], a:0, ex:"「私も（同じ歳）」は también。"},
+{s:"UNIDAD 1~3 (A)", n:9, q:"La niña es un poco ___.", o:["altas","alto","alta"], a:2, ex:"女性単数 niña に合わせ alta。"},
+{s:"UNIDAD 1~3 (A)", n:10, q:"Juan no es ___ simpático.", o:["joven","muy","alto"], a:1, ex:"否定文で「あまり〜でない」は no es muy。"},
+{s:"UNIDAD 1~3 (A)", n:11, q:"Paula y Luisa son unas enfermeras muy ___.", o:["simpáticas","exámenes","mesas"], a:0, ex:"女性複数なので simpáticas。"},
+
+/* ===== 4 - UNIDAD 1~3 ===== */
+{s:"UNIDAD 1~3 (B)", n:1, q:"A: María, ¿cómo es Kevin? B: ___ el pelo largo y es bastante simpático.", o:["Cómo","Es","Tiene"], a:2, ex:"髪の特徴は tener を使い Tiene el pelo。"},
+{s:"UNIDAD 1~3 (B)", n:2, q:"A: ¿___ es tu correo electrónico? / B: Es pepe@amena.jp.", o:["Qué","Quién","Cuál"], a:2, ex:"具体情報を特定する ¿Cuál es...?。"},
+{s:"UNIDAD 1~3 (B)", n:3, q:"A: ¿___ diccionarios de español tienes? B: Dos, ¿y tú?", o:["Cuántos","Dónde","Quienes"], a:0, ex:"数を尋ねる ¿Cuántos...?。"},
+{s:"UNIDAD 1~3 (B)", n:4, q:"A: Juan es profesor de español, ¿___? B: ¿Ah sí? Marcos también.", o:["sopas","sabes","sábado"], a:1, ex:"「知ってる？」の付加表現 ¿sabes?。"},
+{s:"UNIDAD 1~3 (B)", n:5, q:"A: ¿De quién son los mapas de Japón? / B: Son ___ Mónica.", o:["Ø","en","de"], a:2, ex:"所有は ser de。"},
+{s:"UNIDAD 1~3 (B)", n:6, q:"Mi compañero Marcos no tiene perro, ___ tiene móvil.", o:["pero","moto","también"], a:0, ex:"逆接の pero（しかし）。"},
+{s:"UNIDAD 1~3 (B)", n:7, q:"No tengo ___ ordenador ___ diccionario electrónico.", o:["Ø...ni","Ø...pero","ni...pero"], a:0, ex:"「〜も〜もない」は no... Ø... ni。"},
+{s:"UNIDAD 1~3 (B)", n:8, q:"El Fuji es una montaña ___ y ___.", o:["rubia...seria","alta...bonita","simpática...gorda"], a:1, ex:"山にふさわしい形容詞は alta（高い）と bonita（美しい）。"},
+{s:"UNIDAD 1~3 (B)", n:9, q:"María es la madre de Pablo. Pablo es el ___ de María.", o:["tío","primo","hijo"], a:2, ex:"母にとって Pablo は hijo（息子）。"},
+{s:"UNIDAD 1~3 (B)", n:10, q:"Mi abuelo Juan es el ___ de mi madre.", o:["padre","hermano","primo"], a:0, ex:"母の祖父…ではなく「母の父」＝padre。"},
+{s:"UNIDAD 1~3 (B)", n:11, q:"Mi casa es ___ pequeña.", o:["demasiado","pelo","alegre"], a:0, ex:"「〜すぎる」は demasiado。"},
+
+/* ===== 5 - UNIDAD 1~3 ===== */
+{s:"UNIDAD 1~3 (C)", n:1, q:"A: ¿___ hermanos? / B: No, soy hijo único.", o:["Tengo","Tenéis","Tienes"], a:2, ex:"tú への質問 ¿Tienes...?。"},
+{s:"UNIDAD 1~3 (C)", n:2, q:"Mi compañero tiene moto, ___ yo no tengo.", o:["pero","ni","de"], a:0, ex:"逆接の pero。"},
+{s:"UNIDAD 1~3 (C)", n:3, q:"A: ¿De ___ sois? / B: Somos de Alemania, de Bonn.", o:["cómo","dónde","cuál"], a:1, ex:"出身を聞く ¿De dónde sois?。"},
+{s:"UNIDAD 1~3 (C)", n:4, q:"A: Miguel y sus amigos están cocinando paella. / B: ¿Ah sí? ¡___!", o:["Sabes","Comiendo","Qué bien"], a:2, ex:"感嘆「いいね！」は ¡Qué bien!。"},
+{s:"UNIDAD 1~3 (C)", n:5, q:"El hermano de mi madre se llama Iván. Iván es mi ___.", o:["primo","tío","abuelo"], a:1, ex:"母の兄弟は tío（おじ）。"},
+{s:"UNIDAD 1~3 (C)", n:6, q:"A: ¿Quién es ese chico ___? / B: Es mi primo Jorge.", o:["guapo","bigote","vaso"], a:0, ex:"chico を修飾する形容詞 guapo。"},
+{s:"UNIDAD 1~3 (C)", n:7, q:"Carlos y Julia son muy ___.", o:["pelos","alegres","alegros"], a:1, ex:"alegre の複数は alegres（性変化なし）。"},
+{s:"UNIDAD 1~3 (C)", n:8, q:"A: ¿___ dónde es Luigi? B: Es italiano.", o:["A","De","Ø"], a:1, ex:"出身は ¿De dónde es?。"},
+{s:"UNIDAD 1~3 (C)", n:9, q:"María estudia en ___ universidad.", o:["el","la","un"], a:1, ex:"universidad は女性名詞、定冠詞 la。"},
+{s:"UNIDAD 1~3 (C)", n:10, q:"A: ¿Tu prima también es periodista? / B: ___. Es peluquera.", o:["Sí","No","Encantado"], a:1, ex:"後で「美容師だ」と訂正しているので No。"},
+{s:"UNIDAD 1~3 (C)", n:11, q:"Tú solo tienes catorce años. Eres ___ joven.", o:["azul","fácil","demasiado"], a:2, ex:"「若すぎる」は demasiado joven。"},
+
+/* ===== 6 - UNIDAD 1~4 ===== */
+{s:"UNIDAD 1~4 (A)", n:1, q:"Luisa tiene ___ castaño, largo y rizado.", o:["los ojos","el pelo","Ø"], a:1, ex:"castaño/largo/rizado は髪の描写、el pelo。"},
+{s:"UNIDAD 1~4 (A)", n:2, q:"Soy Juan. ¿___ te llamas? / B: Me llamo Felipe. Mucho gusto.", o:["Cuántos","Cuántas","Cómo"], a:2, ex:"名前は ¿Cómo te llamas?。"},
+{s:"UNIDAD 1~4 (A)", n:3, q:"Luisa es bastante ___, pero es un poco egoísta.", o:["simpática","peluquera","encantada"], a:0, ex:"性格の対比、simpática（感じが良い）。"},
+{s:"UNIDAD 1~4 (A)", n:4, q:"A: Nuestro coche es muy pequeño, ¿___ es el vuestro? / B: El nuestro también.", o:["qué","cómo","cuál"], a:1, ex:"様子を聞く ¿cómo es...?。"},
+{s:"UNIDAD 1~4 (A)", n:5, q:"Mis amigos ___ en la peluquería.", o:["son","están","hay"], a:1, ex:"場所の所在は estar、複数で están。"},
+{s:"UNIDAD 1~4 (A)", n:6, q:"Estoy en el parque. Hoy no ___ clase.", o:["es","hay","se llama"], a:1, ex:"「授業がない」は no hay clase。"},
+{s:"UNIDAD 1~4 (A)", n:7, q:"A: ¿Dónde estáis? / B: Estamos en casa, ___.", o:["biblioteca","todavía","tienda"], a:1, ex:"「まだ（家にいる）」todavía。"},
+{s:"UNIDAD 1~4 (A)", n:8, q:"La radio está ___ la derecha de la televisión.", o:["a","en","de"], a:0, ex:"「〜の右に」は a la derecha de。"},
+{s:"UNIDAD 1~4 (A)", n:9, q:"Kioto ___ una ciudad muy bonita.", o:["está","hay","es"], a:2, ex:"性質・定義は ser、es。"},
+{s:"UNIDAD 1~4 (A)", n:10, q:"¿Dónde están mis gafas? / B: Están al lado ___ teléfono.", o:["del","en","de"], a:0, ex:"al lado de + el = al lado del。"},
+{s:"UNIDAD 1~4 (A)", n:11, q:"Laura es la madre de mi padre. Es mi ___.", o:["tía","prima","abuela"], a:2, ex:"父の母は abuela（祖母）。"},
+
+/* ===== 7 - UNIDAD 1~4 ===== */
+{s:"UNIDAD 1~4 (B)", n:1, q:"A: ¿___ es eso? / B: Es un lápiz.", o:["Qué","Cuánto","Quién"], a:0, ex:"物を尋ねる ¿Qué es eso?。"},
+{s:"UNIDAD 1~4 (B)", n:2, q:"En la universidad ___ seis edificios.", o:["tiene","están","hay"], a:2, ex:"存在「〜がある」は hay。"},
+{s:"UNIDAD 1~4 (B)", n:3, q:"Dos más trece son ___.", o:["veinticinco","dieciséis","quince"], a:2, ex:"2 + 13 = 15（quince）。"},
+{s:"UNIDAD 1~4 (B)", n:4, q:"Mi perro no es grande ___ pequeño. Es mediano.", o:["ni","y","o"], a:0, ex:"「大きくも小さくもない」no... ni。"},
+{s:"UNIDAD 1~4 (B)", n:5, q:"A: ¿Dónde está el reloj? / B: ___ la pizarra.", o:["Cerca de","Lado de","Lejos"], a:0, ex:"場所表現として成立するのは Cerca de（〜の近く）。"},
+{s:"UNIDAD 1~4 (B)", n:6, q:"La sala de ordenadores está en el ___ piso del edificio.", o:["tercero","tercer","tercera"], a:1, ex:"男性名詞の前で tercero→tercer。"},
+{s:"UNIDAD 1~4 (B)", n:7, q:"A: ¿Cuál es tu ___ lengua extranjera? B: El español.", o:["segundo","segunda","dos"], a:1, ex:"lengua は女性名詞、segunda。"},
+{s:"UNIDAD 1~4 (B)", n:8, q:"Después de quinientos noventa y nueve es ___.", o:["seiscientos","ochocientos","mil"], a:0, ex:"599の次は600（seiscientos）。"},
+{s:"UNIDAD 1~4 (B)", n:9, q:"___ una parada de autobús cerca de la biblioteca.", o:["Está","Es","Hay"], a:2, ex:"不特定のものの存在は Hay。"},
+{s:"UNIDAD 1~4 (B)", n:10, q:"Hay veinticinco mesas ___ comedor.", o:["al","del","en el"], a:2, ex:"場所「食堂に」は en el comedor。"},
+{s:"UNIDAD 1~4 (B)", n:11, q:"A: ¿Dónde está el ___? / B: A la derecha de la oficina de correos.", o:["todavía","banco","tienda de 24 horas"], a:1, ex:"el を伴う男性名詞は banco（銀行）。"},
+
+/* ===== 8 - UNIDAD 1~5 ===== */
+{s:"UNIDAD 1~5 (A)", n:1, q:"A: ¿Cuándo haces los deberes? / B: Hago los deberes ___ la noche.", o:["en","de","por"], a:2, ex:"時間帯「夜に」は por la noche。"},
+{s:"UNIDAD 1~5 (A)", n:2, q:"A: Vives cerca de aquí, ¿___? / B: Sí, al lado de la tienda de 24 horas.", o:["no","ah sí","sabes"], a:0, ex:"確認の付加疑問 ¿no?。"},
+{s:"UNIDAD 1~5 (A)", n:3, q:"A: Yo siempre estudio en la biblioteca. / B: ¿Ah sí? ¡Yo ___!", o:["todavía","también","navego"], a:1, ex:"「私も」は también。"},
+{s:"UNIDAD 1~5 (A)", n:4, q:"Luisa habla ___ menudo con sus amigas.", o:["con","a","de"], a:1, ex:"「しばしば」は a menudo。"},
+{s:"UNIDAD 1~5 (A)", n:5, q:"A: ¿Lees el periódico ___ los días? / B: No, nunca leo el periódico.", o:["tienes","todos","toda"], a:1, ex:"「毎日」は todos los días。"},
+{s:"UNIDAD 1~5 (A)", n:6, q:"A: ¿___ trabajas en la biblioteca? / B: Los martes y los viernes.", o:["Cómo","Cuándo","Cuántas"], a:1, ex:"曜日を答えるので ¿Cuándo?。"},
+{s:"UNIDAD 1~5 (A)", n:7, q:"A: ¿___ horas trabajas los martes? / B: Los martes trabajo dos horas.", o:["Quién","Cuándo","Cuántas"], a:2, ex:"時間数は ¿Cuántas horas?。"},
+{s:"UNIDAD 1~5 (A)", n:8, q:"A: Yo no hablo portugués ni alemán. / B: Yo ___.", o:["también","todavía","tampoco"], a:2, ex:"否定への同意「私も〜ない」は tampoco。"},
+{s:"UNIDAD 1~5 (A)", n:9, q:"A: Marcos habla ruso y coreano, y yo también. / B: Pues yo ___ hablo coreano.", o:["solo","tampoco","abrazo"], a:0, ex:"「韓国語だけ」は solo。"},
+{s:"UNIDAD 1~5 (A)", n:10, q:"Luis y yo ___ escuchamos música en el tren.", o:["mensaje","cerca","siempre"], a:2, ex:"頻度の副詞 siempre（いつも）。"},
+{s:"UNIDAD 1~5 (A)", n:11, q:"A: Estudio francés en la universidad. / B: ¡___! Yo soy francesa, de París.", o:["Verdad","Qué bien","Un beso"], a:1, ex:"感嘆「いいね！」¡Qué bien!。"},
+
+/* ===== 9 - UNIDAD 1~5 ===== */
+{s:"UNIDAD 1~5 (B)", n:1, q:"A: Isabel ___ escribe correos electrónicos por la noche. / B: Yo tampoco.", o:["Ø","no","con"], a:1, ex:"「Yo tampoco」に対応する否定文 no escribe。"},
+{s:"UNIDAD 1~5 (B)", n:2, q:"María vive en una ___ pequeña cerca de Madrid.", o:["ciudad","clase","nunca"], a:0, ex:"住む場所は ciudad（町）。"},
+{s:"UNIDAD 1~5 (B)", n:3, q:"¿___ qué frecuencia limpias tu casa?", o:["Con","En","Por"], a:0, ex:"頻度を聞く con qué frecuencia。"},
+{s:"UNIDAD 1~5 (B)", n:4, q:"A: ¿Luis y tú, ___ deporte todos los días? / B: No, solo los lunes, los miércoles y los sábados.", o:["hacéis","comprendéis","escribís"], a:0, ex:"hacer deporte、vosotros で hacéis。"},
+{s:"UNIDAD 1~5 (B)", n:5, q:"Mi abuela y mi hermano ___ comen pescado.", o:["nunca no","nunca","veces"], a:1, ex:"動詞の前の nunca は no 不要。"},
+{s:"UNIDAD 1~5 (B)", n:6, q:"A: ¿Qué haces normalmente? / B: Asisto ___ clase en la universidad.", o:["a","en","al"], a:0, ex:"asistir a clase（授業に出る）。"},
+{s:"UNIDAD 1~5 (B)", n:7, q:"El gato está a la ___ de la silla.", o:["enfrente","detrás","derecha"], a:2, ex:"a la ___ de の形に入るのは derecha。"},
+{s:"UNIDAD 1~5 (B)", n:8, q:"Mi prima es estudiante de ___ curso en la Universidad de Valencia.", o:["primo","primero","primer"], a:2, ex:"男性名詞 curso の前で primer。"},
+{s:"UNIDAD 1~5 (B)", n:9, q:"A: ¿Quiénes son ___ señoras? / B: Son unas amigas de mi abuela.", o:["esa","esas","aquellos"], a:1, ex:"女性複数の指示詞 esas。"},
+{s:"UNIDAD 1~5 (B)", n:10, q:"Estos zapatos son muy bonitos, pero son ___ caros.", o:["a menudo","demasiado","tampoco"], a:1, ex:"「高すぎる」demasiado caros。"},
+{s:"UNIDAD 1~5 (B)", n:11, q:"Juana es muy guapa. Tiene el pelo largo y los ___ negros muy bonitos.", o:["ojos","manos","bolígrafos"], a:0, ex:"negros で「黒い目」los ojos。"},
+
+/* ===== 10 - UNIDAD 1~6 ===== */
+{s:"UNIDAD 1~6 (A)", n:1, q:"A: ¿Dónde está la biblioteca? / B: Está muy cerca. Voy ___.", o:["con tú","contigo","simpático"], a:1, ex:"「君と」は contigo。con tú は誤り。"},
+{s:"UNIDAD 1~6 (A)", n:2, q:"Marcos y yo siempre escribimos mensajes ___ la mañana.", o:["de","por","en"], a:1, ex:"時間帯「朝に」は por la mañana。"},
+{s:"UNIDAD 1~6 (A)", n:3, q:"A: ¿A qué hora desayunas? / B: Normalmente desayuno a las siete ___ la mañana.", o:["de","por","en"], a:0, ex:"具体的時刻＋時間帯は a las siete de la mañana。"},
+{s:"UNIDAD 1~6 (A)", n:4, q:"A: ¿Es ___ que las tiendas de 24 horas abren todo el día? / B: Sí.", o:["verdad","sabes","limpio"], a:0, ex:"「本当ですか」¿Es verdad que...?。"},
+{s:"UNIDAD 1~6 (A)", n:5, q:"Los lunes tengo clase de historia ___ nueve ___ diez y media de la mañana.", o:["a...de","de...a","de...por"], a:1, ex:"「〜時から〜時まで」は de... a...。"},
+{s:"UNIDAD 1~6 (A)", n:6, q:"A: ¿Con quién vives? / B: Vivo ___. Mi familia vive en Zaragoza con mis abuelos.", o:["tarde","enseño","solo"], a:2, ex:"一人暮らしは vivo solo。"},
+{s:"UNIDAD 1~6 (A)", n:7, q:"(手紙で) ___ David: ¿Cómo estás?", o:["Abrazo","Querido","Querida"], a:1, ex:"男性 David への手紙の書き出し Querido。"},
+{s:"UNIDAD 1~6 (A)", n:8, q:"A: ¿Qué vais a ___ mañana? / B: Vamos a visitar la Sagrada Familia.", o:["hacéis","hacer","hago"], a:1, ex:"ir a + 不定詞、hacer。"},
+{s:"UNIDAD 1~6 (A)", n:9, q:"En España, el colegio empieza ___ las nueve de la mañana.", o:["a","en","de"], a:0, ex:"「〜時に始まる」empieza a las。"},
+{s:"UNIDAD 1~6 (A)", n:10, q:"A: ¿Por qué no vienes ___ a tomar un café en la cafetería de la universidad? / B: Sí, gracias.", o:["contigo","conmigo","con yo"], a:1, ex:"「私と一緒に」は conmigo。"},
+{s:"UNIDAD 1~6 (A)", n:11, q:"El tren ___ a las nueve de la mañana y ___ a las doce del mediodía.", o:["llega...empieza","entiende...sale","sale...llega"], a:2, ex:"「9時に出発し12時に到着」sale...llega。"},
+
+/* ===== 11 - UNIDAD 1~6 ===== */
+{s:"UNIDAD 1~6 (B)", n:1, q:"A: El examen de literatura de mañana ___ a ser difícil. / B: ¿Ah sí?", o:["es","va","tiene"], a:1, ex:"ir a + 不定詞「〜になりそう」va a ser。"},
+{s:"UNIDAD 1~6 (B)", n:2, q:"A: ___, ¿qué hora es? / B: Son las doce menos cuarto. / A: Gracias.", o:["Sabes","Es verdad","Perdona"], a:2, ex:"見知らぬ人への呼びかけ Perdona。"},
+{s:"UNIDAD 1~6 (B)", n:3, q:"A: ¿___ vas? / B: Voy al parque para descansar.", o:["Cuándo","A dónde","Cómo"], a:1, ex:"行き先を聞く ¿A dónde vas?。"},
+{s:"UNIDAD 1~6 (B)", n:4, q:"A: Mañana mis amigos y yo vamos a tocar ___ en el festival de mi ciudad. / B: ¡Qué bien!", o:["el deporte","de copas","la guitarra"], a:2, ex:"tocar（演奏する）の目的語 la guitarra。"},
+{s:"UNIDAD 1~6 (B)", n:5, q:"A: ¿Escribes ___ a menudo? / B: Sí, escribo a mi abuela una vez al mes.", o:["lápiz","cartas","cocinar"], a:1, ex:"escribir cartas（手紙を書く）。"},
+{s:"UNIDAD 1~6 (B)", n:6, q:"A: ¿Con qué frecuencia haces ___ compra? / B: Voy al supermercado todos los días.", o:["la","a","Ø"], a:0, ex:"hacer la compra（買い物をする）。"},
+{s:"UNIDAD 1~6 (B)", n:7, q:"A: ¿___ vas a Tokio normalmente? / B: A menudo tomo el tren bala.", o:["Qué","Cuánto","Cómo"], a:2, ex:"手段を聞く ¿Cómo vas?。"},
+{s:"UNIDAD 1~6 (B)", n:8, q:"A: Mañana voy al cine, ¿sabes? / B: ¿Ah sí? ¿___ vas a ir?", o:["Con quién","Contigo","Quién"], a:0, ex:"「誰と」は con quién。"},
+{s:"UNIDAD 1~6 (B)", n:9, q:"El lunes siempre desayuno después ___ el periódico.", o:["de leer","leer","de leo"], a:0, ex:"después de + 不定詞、de leer。"},
+{s:"UNIDAD 1~6 (B)", n:10, q:"A: ¿A dónde vais ___? / B: Al centro comercial cerca de la estación.", o:["comprar","de compras","la compras"], a:1, ex:"「買い物に行く」ir de compras。"},
+{s:"UNIDAD 1~6 (B)", n:11, q:"A: ¿___ es tu profesión? / B: Soy bombero.", o:["Cuál","Quién","Cómo"], a:0, ex:"職業を特定する ¿Cuál es tu profesión?。"},
+
+/* ===== 12 - UNIDAD 1~7 ===== */
+{s:"UNIDAD 1~7 (A)", n:1, q:"En mi salón ___ dos sofás, un sillón, una mesa y la televisión.", o:["está","hay","empiezan"], a:1, ex:"存在「〜がある」は hay。"},
+{s:"UNIDAD 1~7 (A)", n:2, q:"Hoy llueve, y José ___ en casa.", o:["lava","se queda","queda"], a:1, ex:"「家にとどまる」quedarse en casa、se queda。"},
+{s:"UNIDAD 1~7 (A)", n:3, q:"A: ¿___ todos los días? / B: No, solo los sábados, cuando salgo con mis amigos.", o:["Te maquillas","Te llamas","Te pones"], a:0, ex:"化粧をするか＝¿Te maquillas?。"},
+{s:"UNIDAD 1~7 (A)", n:4, q:"En Japón, me quito ___ en la entrada de casa.", o:["los ojos","los zapatos","la lavadora"], a:1, ex:"玄関で脱ぐのは los zapatos（靴）。"},
+{s:"UNIDAD 1~7 (A)", n:5, q:"___ hace frío, me pongo el gorro y la bufanda.", o:["Cuándo","Cuando","Por qué"], a:1, ex:"「〜のとき」アクセントなしの cuando。"},
+{s:"UNIDAD 1~7 (A)", n:6, q:"A: ¿___ haces cuando llueve? / B: Juego a cartas con el ordenador.", o:["Juegas","Cuál","Qué"], a:2, ex:"「何をする」¿Qué haces?。"},
+{s:"UNIDAD 1~7 (A)", n:7, q:"Mis abuelos ___ lavan los dientes todas las mañanas.", o:["te","nos","se"], a:2, ex:"3人称複数の再帰代名詞 se。"},
+{s:"UNIDAD 1~7 (A)", n:8, q:"Mi hermana habla ___ teléfono a menudo con su novio.", o:["con","en","por"], a:2, ex:"「電話で」hablar por teléfono。"},
+{s:"UNIDAD 1~7 (A)", n:9, q:"A: Yo siempre me despierto antes de las ocho de la mañana. ¿Y tú? / B: Yo ___.", o:["también","todavía","tampoco"], a:0, ex:"肯定への同意「私も」también。"},
+{s:"UNIDAD 1~7 (A)", n:10, q:"Primero desayuno cereales, luego tomo ensalada, y ___ bebo café.", o:["hasta pronto","por último","un abrazo"], a:1, ex:"順序の締め「最後に」por último。"},
+{s:"UNIDAD 1~7 (A)", n:11, q:"Yo nunca lavo la ropa ___ la noche.", o:["por","en","de"], a:0, ex:"時間帯「夜に」por la noche。"},
+
+/* ===== 13 - UNIDAD 1~7 ===== */
+{s:"UNIDAD 1~7 (B)", n:1, q:"A: Son las nueve y la clase va a empezar. ¿Dónde estás? / B: Estoy en el autobús, ___.", o:["todavía","también","tarde"], a:0, ex:"「まだバスの中」todavía。"},
+{s:"UNIDAD 1~7 (B)", n:2, q:"A: ¿Qué ___ hace en Valencia? / B: Está nublado. No hace frío ni calor.", o:["hora","color","tiempo"], a:2, ex:"天気は ¿Qué tiempo hace?。"},
+{s:"UNIDAD 1~7 (B)", n:3, q:"A: ¿Duermes la siesta siempre? / B: No, ___ los domingos.", o:["último","verdad","solo"], a:2, ex:"「日曜だけ」solo los domingos。"},
+{s:"UNIDAD 1~7 (B)", n:4, q:"La ___ de los españoles se ducha por la mañana.", o:["muchos","mayoría","ropa"], a:1, ex:"「大多数」la mayoría de。"},
+{s:"UNIDAD 1~7 (B)", n:5, q:"A: ¿Miras la tele por la tarde? / B: No, siempre ___ muy tarde a casa.", o:["vuelvo","me visto","hago"], a:0, ex:"「遅く帰宅する」volver a casa、vuelvo。"},
+{s:"UNIDAD 1~7 (B)", n:6, q:"A: ¿___ es tu bufanda? / B: Es azul, larga y muy bonita.", o:["Con quién","Adónde","Cómo"], a:2, ex:"様子を聞く ¿Cómo es?。"},
+{s:"UNIDAD 1~7 (B)", n:7, q:"No ___ leche en la nevera. Mañana voy a ir al supermercado para comprar.", o:["queda","maquilla","se pinta"], a:0, ex:"「残っていない」no queda leche。"},
+{s:"UNIDAD 1~7 (B)", n:8, q:"La cama está en el dormitorio y la nevera en ___.", o:["el cuarto de baño","el dormitorio","la cocina"], a:2, ex:"冷蔵庫がある場所は la cocina（台所）。"},
+{s:"UNIDAD 1~7 (B)", n:9, q:"___ españoles tienen la lavadora en la cocina.", o:["Mayoría","Muchos","Dientes"], a:1, ex:"「多くの〜」は冠詞なしで Muchos。"},
+{s:"UNIDAD 1~7 (B)", n:10, q:"Luisa a veces se pinta las ___.", o:["uñas","ojos","guantes"], a:0, ex:"pintarse las uñas（爪を塗る）。"},
+{s:"UNIDAD 1~7 (B)", n:11, q:"Cuando hace ___ tiempo, juego al tenis con mis amigos.", o:["bien","buen","viento"], a:1, ex:"hace buen tiempo（良い天気）。"},
+
+/* ===== 14 - UNIDAD 7 VERBOS I (4択d含む) ===== */
+{s:"UNIDAD 7 動詞 I", n:1, q:"Mi hermana trabaja en un hotel y siempre ___ tarde a casa.", o:["empieza","juega","vuelve","se maquilla"], a:2, ex:"「遅く帰宅する」vuelve tarde。"},
+{s:"UNIDAD 7 動詞 I", n:2, q:"Nosotras ___ a tenis todos los miércoles por la tarde.", o:["desayunamos","nos acostamos","salimos","jugamos"], a:3, ex:"jugar a tenis、nosotras で jugamos。"},
+{s:"UNIDAD 7 動詞 I", n:3, q:"Este vestido ___ cincuenta euros.", o:["cuesta","encuentra","pide","repite"], a:0, ex:"値段は costar、cuesta。"},
+{s:"UNIDAD 7 動詞 I", n:4, q:"Cuando voy a un restaurante, normalmente ___ ensalada.", o:["recuerdo","puedo","duermo","pido"], a:3, ex:"注文する pedir、pido。"},
+{s:"UNIDAD 7 動詞 I", n:5, q:"Pepe es bombero y ___ a trabajar a las seis de la mañana.", o:["se lava","se maquilla","recuerda","empieza"], a:3, ex:"empezar a trabajar（仕事を始める）。"},
+{s:"UNIDAD 7 動詞 I", n:6, q:"Normalmente ___ antes de desayunar.", o:["recuerdo","me llamo","quedo","me ducho"], a:3, ex:"朝食前にすること、me ducho（シャワー）。"},
+{s:"UNIDAD 7 動詞 I", n:7, q:"Yo siempre escucho música antes de ___.", o:["quedarme","acostarme","encontrarme","ponerme"], a:1, ex:"寝る前＝antes de acostarme。"},
+{s:"UNIDAD 7 動詞 I", n:8, q:"Los niños siempre ___ la misma pregunta.", o:["repiten","se visten","duermen","juegan"], a:0, ex:"「同じ質問を繰り返す」repiten。"},
+{s:"UNIDAD 7 動詞 I", n:9, q:"Yo siempre ___ 8 horas.", o:["pido","duermo","puedo","empiezo"], a:1, ex:"「8時間寝る」dormir、duermo。"},
+{s:"UNIDAD 7 動詞 I", n:10, q:"Marta a veces ___ antes de ir a trabajar.", o:["se maquilla","cuesta","se habla","se corta"], a:0, ex:"出勤前に化粧 se maquilla。"},
+{s:"UNIDAD 7 動詞 I", n:11, q:"Los lunes y los jueves ___ tres clases en la universidad.", o:["nos sentamos","nos vamos","tenemos","nos queremos"], a:2, ex:"授業がある＝tener、tenemos。"},
+
+/* ===== 15 - UNIDAD 7 VERBOS II ===== */
+{s:"UNIDAD 7 動詞 II", n:1, q:"¿A qué hora ___ tú a casa los fines de semana?", o:["pides","te escribes","vuelves","te pones"], a:2, ex:"帰宅の時刻、volver、vuelves。"},
+{s:"UNIDAD 7 動詞 II", n:2, q:"Yo ___ con mis amigos todos los sábados.", o:["salgo","encuentro","despierto","pinto"], a:0, ex:"salir con（出かける）、salgo。"},
+{s:"UNIDAD 7 動詞 II", n:3, q:"En España, normalmente no ___ los zapatos para entrar en casa.", o:["me visto","me quito","me quedo","me corto"], a:1, ex:"靴を脱ぐ＝quitarse、me quito。"},
+{s:"UNIDAD 7 動詞 II", n:4, q:"¡No ___ la llave de casa!", o:["puedo","me lavo","pinto","encuentro"], a:3, ex:"「鍵が見つからない」no encuentro。"},
+{s:"UNIDAD 7 動詞 II", n:5, q:"¿Vosotros ___ los dientes todos los días?", o:["os laváis","os maquilláis","salís","os vestís"], a:0, ex:"歯を磨く lavarse los dientes、vosotros で os laváis。"},
+{s:"UNIDAD 7 動詞 II", n:6, q:"Esta mañana, voy a ___ mi habitación porque esta tarde tengo una visita.", o:["repetir","jugar","limpiar","sentar"], a:2, ex:"部屋を掃除する limpiar。"},
+{s:"UNIDAD 7 動詞 II", n:7, q:"A: ¿Qué vas a ___ a Papá Noel por Navidad? / B: Quiero un perro.", o:["pedir","encontrar","quitarte","desayunar"], a:0, ex:"サンタにお願いする＝pedir。"},
+{s:"UNIDAD 7 動詞 II", n:8, q:"A: Yo nunca ___ en casa. Siempre como fuera con mis amigos. / B: ¡Qué caro!", o:["salgo","puedo","vuelvo","cocino"], a:3, ex:"家で料理しない＝cocino。"},
+{s:"UNIDAD 7 動詞 II", n:9, q:"Cuando hace calor, ___ las sandalias.", o:["me visto","me pongo","me escribo","me quiero"], a:1, ex:"身につける ponerse、me pongo。"},
+{s:"UNIDAD 7 動詞 II", n:10, q:"Yo, normalmente, ___ el pelo una vez al mes en una peluquería cerca de mi casa.", o:["quedo","encuentro","me corto","me siento"], a:2, ex:"髪を切る cortarse el pelo、me corto。"},
+{s:"UNIDAD 7 動詞 II", n:11, q:"Cuando estoy cansada, ___ en una silla o en un sillón.", o:["empiezo","me siento","quiero","pido"], a:1, ex:"座る sentarse、me siento。"},
+
+/* ===== 16 - UNIDAD 1~8 ===== */
+{s:"UNIDAD 1~8 (A)", n:1, q:"Mi amiga Carla no se maquilla nunca para ___ al supermercado.", o:["va","ir","no ir"], a:1, ex:"para + 不定詞、ir。"},
+{s:"UNIDAD 1~8 (A)", n:2, q:"A: ¿___ de dónde son las cebollas? / B: No, no lo sé.", o:["Puedes","Quieres","Sabes"], a:2, ex:"「知ってる？」¿Sabes...?。"},
+{s:"UNIDAD 1~8 (A)", n:3, q:"Mi hijo tiene 8 años, pero ___ no sabe leer.", o:["conmigo","todavía","también"], a:1, ex:"「まだ読めない」todavía no。"},
+{s:"UNIDAD 1~8 (A)", n:4, q:"A: Ana, ¿qué quieres comer ___? / B: No lo sé. ¿Qué hay?", o:["de postre","cordero asado","la especialidad"], a:0, ex:"「デザートに」de postre。"},
+{s:"UNIDAD 1~8 (A)", n:5, q:"A: ¿Cuándo ves la televisión? B: A menudo la veo después ___ cenar.", o:["al","Ø","de"], a:2, ex:"después de + 不定詞。"},
+{s:"UNIDAD 1~8 (A)", n:6, q:"A: ¿Te duchas por la mañana ___ por la noche? / B: Normalmente por la mañana.", o:["en","o","de"], a:1, ex:"二択をつなぐ「または」o。"},
+{s:"UNIDAD 1~8 (A)", n:7, q:"A: ¿Pepe es simpático? / B: No lo sé. Lo conozco solo ___.", o:["de vista","de manos","de dientes"], a:0, ex:"「顔見知り程度」conocer de vista。"},
+{s:"UNIDAD 1~8 (A)", n:8, q:"A: ¿Qué tal la comida? / B: ___.", o:["Ahora mismo","Muy buena","Entonces"], a:1, ex:"料理の感想 Muy buena。"},
+{s:"UNIDAD 1~8 (A)", n:9, q:"A: ¿Puedo cerrar la ventana? Es que tengo frío. B: ___.", o:["Contigo","Una docena","Por supuesto"], a:2, ex:"許可への快諾 Por supuesto。"},
+{s:"UNIDAD 1~8 (A)", n:10, q:"Este queso es muy ___.", o:["plato","trozo","bueno"], a:2, ex:"チーズの味＝bueno（おいしい）。"},
+{s:"UNIDAD 1~8 (A)", n:11, q:"A: ¿Puedo hacer fotos en este museo? / B: No, aquí está ___.", o:["prohibido","haciendo","de postre"], a:0, ex:"「禁止されている」está prohibido。"},
+
+/* ===== 17 - UNIDAD 1~8 Verbos ===== */
+{s:"UNIDAD 1~8 動詞", n:1, q:"A: ¿___ a ese chico? Es el primo de Juan. Es muy guapo, ¿no? / B: Lo siento. No llevo gafas.", o:["Ayudas","Ves","Pones"], a:1, ex:"「見える？」ver、Ves（眼鏡の話）。"},
+{s:"UNIDAD 1~8 動詞", n:2, q:"A: Quiero aprender a tocar el piano. ¿Tú ___ tocarlo? / B: No, pero sé tocar la guitarra.", o:["sabes","puedes","conoces"], a:0, ex:"技能「〜できる」は saber、sabes。"},
+{s:"UNIDAD 1~8 動詞", n:3, q:"A: ¿Dónde están mis gafas? No las ___. / B: No lo sé. Lo siento.", o:["puedo","encuentro","espero"], a:1, ex:"「見つからない」no las encuentro。"},
+{s:"UNIDAD 1~8 動詞", n:4, q:"A: ¿Puedes ___ a José al aeropuerto? Es que yo no tengo coche. / B: Sí, claro.", o:["llevar","saber","recordar"], a:0, ex:"「車で送る・連れて行く」llevar。"},
+{s:"UNIDAD 1~8 動詞", n:5, q:"Para hacer patatas fritas, primero pelamos las patatas y luego las ___ a trozos.", o:["esperamos","batimos","cortamos"], a:2, ex:"「切る」cortar、cortamos。"},
+{s:"UNIDAD 1~8 動詞", n:6, q:"A: Javier, ¿___ de dónde vienen los tomates? / B: Creo que vienen de Sudamérica.", o:["puedes","recuerdas","preparas"], a:1, ex:"「覚えてる？」recordar、recuerdas。"},
+{s:"UNIDAD 1~8 動詞", n:7, q:"A: ¿Sabes dónde está la Plaza del Sol? / B: Lo siento, no ___ bien Madrid.", o:["conozco","sé","quiero"], a:0, ex:"場所・町をよく知る＝conocer、conozco。"},
+{s:"UNIDAD 1~8 動詞", n:8, q:"Luis siempre se ducha antes de ___ la ropa.", o:["limpiar","salir","lavar"], a:2, ex:"洗濯する lavar la ropa。"},
+{s:"UNIDAD 1~8 動詞", n:9, q:"¿A qué hora ___ a casa los fines de semana?", o:["fumas","vuelves","abres"], a:1, ex:"帰宅 volver、vuelves。"},
+{s:"UNIDAD 1~8 動詞", n:10, q:"A: ¿Cuándo vas a ___ a Luis por teléfono? / B: Mañana por la mañana.", o:["llamar","freír","añadir"], a:0, ex:"電話する llamar por teléfono。"},
+{s:"UNIDAD 1~8 動詞", n:11, q:"Para hacer una tortilla, primero ___ los huevos en un bol.", o:["bocadillo","bato","pollo"], a:1, ex:"卵を溶く batir、bato。"},
+
+/* ===== 18 - UNIDAD 1~8 ===== */
+{s:"UNIDAD 1~8 (B)", n:1, q:"A: Señor Martínez, ¿puede venir a mi oficina, por favor? / B: ___.", o:["Hace calor","Ahora mismo","Está prohibido"], a:1, ex:"「今すぐ（行きます）」Ahora mismo。"},
+{s:"UNIDAD 1~8 (B)", n:2, q:"No puedo leer este libro ___ gafas. La letra es muy pequeña.", o:["en","por","sin"], a:2, ex:"「眼鏡なしで」sin gafas。"},
+{s:"UNIDAD 1~8 (B)", n:3, q:"Quiero hacer una tarta de cumpleaños. Necesito comprar una ___ de huevos.", o:["docena","barra","ración"], a:0, ex:"卵は una docena（1ダース）。"},
+{s:"UNIDAD 1~8 (B)", n:4, q:"A: ¿Puedo hacer fotos en este museo? / B: Lo siento, está ___.", o:["prohibido","visto","hecho"], a:0, ex:"「禁止」está prohibido。"},
+{s:"UNIDAD 1~8 (B)", n:5, q:"A: ¿Ya te vas? / B: Sí, me voy. ___.", o:["¡Estupendo!","Una lata de cerveza","Tengo prisa"], a:2, ex:"急いで去る理由 Tengo prisa（急いでいる）。"},
+{s:"UNIDAD 1~8 (B)", n:6, q:"A: ¿Quieres comer patatas fritas? / B: Sí, ___ quiero con kétchup.", o:["Ø","se","las"], a:2, ex:"patatas（女性複数）を受ける直接目的語 las。"},
+{s:"UNIDAD 1~8 (B)", n:7, q:"A: ¿Cuándo es tu ___? / B: Es el 23 de enero.", o:["cumpleaños","compañero","pueblo"], a:0, ex:"日付を答える＝cumpleaños（誕生日）。"},
+{s:"UNIDAD 1~8 (B)", n:8, q:"A: ¿Qué quieres hacer después de ver el concierto? / B: ___ ir a cenar una pizza.", o:["Podemos","Sabemos","Conocemos"], a:0, ex:"「〜できる（提案）」Podemos。"},
+{s:"UNIDAD 1~8 (B)", n:9, q:"A: ¿Qué estación del año viene antes de primavera? / B: ___.", o:["Verano","Otoño","Invierno"], a:2, ex:"春の前の季節は Invierno（冬）。"},
+{s:"UNIDAD 1~8 (B)", n:10, q:"A: ¿Cómo es Carlos? / B: Tiene el pelo largo y rizado. Lleva bigote y gafas y es muy ___.", o:["amable","tío","azúcar"], a:0, ex:"性格を表す形容詞 amable（親切）。"},
+{s:"UNIDAD 1~8 (B)", n:11, q:"A: En la nevera solo queda una ___ de leche. ¿Puedes ir a comprar más? / B: Por supuesto.", o:["ración","cebolla","botella"], a:2, ex:"牛乳は una botella（1本）。"},
+
+/* ===== 19 - UNIDAD 1~9 ===== */
+{s:"UNIDAD 1~9 (A)", n:1, q:"A: Tengo dos entradas para el concierto de Lady Gaga. ¿___ venir conmigo? B: ___ ¡Gracias!", o:["Quieres / Sí, claro","Ves / Platos","Sabes / Las frío"], a:0, ex:"誘い ¿Quieres venir? と快諾 Sí, claro。"},
+{s:"UNIDAD 1~9 (A)", n:2, q:"A: ¿Qué ___ de pequeño? / B: Siempre leche y una tostada con mermelada.", o:["desayunas","estás desayunando","desayunabas"], a:2, ex:"過去の習慣（線過去）desayunabas。"},
+{s:"UNIDAD 1~9 (A)", n:3, q:"Los niños quieren ir al parque de atracciones. ___ voy a ___ a Disneylandia el sábado.", o:["Los...llevar","Ø....llevar","Los....llevo"], a:0, ex:"子供たちを連れて行く Los llevar。"},
+{s:"UNIDAD 1~9 (A)", n:4, q:"¿Sabes dónde están las llaves del coche? No ___.", o:["les encuentras","lo encuentras","las encuentro"], a:2, ex:"llaves（女性複数）を受け las encuentro。"},
+{s:"UNIDAD 1~9 (A)", n:5, q:"¿Qué ___ vas a regalar a Marta por su cumpleaños?", o:["se","la","le"], a:2, ex:"間接目的語「マルタに」le。"},
+{s:"UNIDAD 1~9 (A)", n:6, q:"A: Buenas tardes. ¿___? / B: Hola, busco unos pantalones.", o:["Por supuesto","Qué desea","Hasta pronto"], a:1, ex:"店員の決まり文句 ¿Qué desea?。"},
+{s:"UNIDAD 1~9 (A)", n:7, q:"A: Oscar, ¿me dejas tu bicicleta para ir a correos? / B: Sí, por supuesto. ___ dejo.", o:["Te la","Lo te","La te"], a:0, ex:"君に+それ（自転車）を＝Te la。"},
+{s:"UNIDAD 1~9 (A)", n:8, q:"A: Mira, te ___ un regalo de Salamanca. Es jamón. / B: Muchas gracias.", o:["digo","presto","traigo"], a:2, ex:"お土産を「持ってくる」traer、traigo。"},
+{s:"UNIDAD 1~9 (A)", n:9, q:"A: Ese restaurante es muy bueno, pero este es ___ todavía. / B: ¡Estupendo!", o:["como","mejor","bueno"], a:1, ex:"優等比較「もっと良い」mejor。"},
+{s:"UNIDAD 1~9 (A)", n:10, q:"Los niños siempre repiten la misma ___.", o:["lluvia","ciudad","pregunta"], a:2, ex:"repetir la pregunta（質問を繰り返す）。"},
+
+/* ===== 20 - UNIDAD 1~9 ===== */
+{s:"UNIDAD 1~9 (B)", n:1, q:"Quiero ir a la playa ___.", o:["contigo","con ti","con tú"], a:0, ex:"「君と」は contigo。"},
+{s:"UNIDAD 1~9 (B)", n:2, q:"Lucas es muy simpático. Es ___ chico ___ simpático de la clase.", o:["Ø...más","Ø...mejor","el...más"], a:2, ex:"最上級「最も〜な」el chico más simpático。"},
+{s:"UNIDAD 1~9 (B)", n:3, q:"A: ¿Me enseñas las fotos de tu viaje a París? / B: Sí, claro. ___ enseño.", o:["Te los","Se las","Te las"], a:2, ex:"君に+それら（写真）を＝Te las。"},
+{s:"UNIDAD 1~9 (B)", n:4, q:"Estas camisas son ___ caras ___ esos pantalones.", o:["tan...que","más...como","tan...como"], a:2, ex:"同等比較 tan... como。"},
+{s:"UNIDAD 1~9 (B)", n:5, q:"En invierno llevo ___ y botas para esquiar.", o:["un abrigo","una nevera","un regalo"], a:0, ex:"冬に着る un abrigo（コート）。"},
+{s:"UNIDAD 1~9 (B)", n:6, q:"A: ¿Cómo ___ estos pantalones? / B: Un poco anchos.", o:["visto","me quedan","me quitan"], a:1, ex:"「（服が）似合う・サイズ感」quedar、me quedan。"},
+{s:"UNIDAD 1~9 (B)", n:7, q:"A: ¿Qué desea? / B: Busco un vestido largo. / A: ¿En qué ___?", o:["estrecho","feo","talla"], a:2, ex:"「サイズは？」¿En qué talla?。"},
+{s:"UNIDAD 1~9 (B)", n:8, q:"A: ¿Qué ___ es el más emocionante? / B: El ping-pong.", o:["asignatura","deporte","película"], a:1, ex:"ping-pong はスポーツ deporte。"},
+{s:"UNIDAD 1~9 (B)", n:9, q:"A: Perdone, ¿___ cuesta esta bufanda? / B: Son trece euros con cincuenta céntimos.", o:["cómo","cuánto","por qué"], a:1, ex:"値段は ¿Cuánto cuesta?。"},
+{s:"UNIDAD 1~9 (B)", n:10, q:"Mi hermano ___ tiene cinco años más que yo.", o:["menor","peor","mayor"], a:2, ex:"年上の兄＝mayor。"},
+{s:"UNIDAD 1~9 (B)", n:11, q:"Las matemáticas son la asignatura más interesante ___.", o:["de todo","de todos","de todas"], a:2, ex:"asignaturas（女性複数）を受け de todas。"},
+
+/* ===== 21 - UNIDAD 1~10 ===== */
+{s:"UNIDAD 1~10 (A)", n:1, q:"La corbata blanca cuesta 5 euros, y ___ azul 15 euros.", o:["le","la","se la"], a:1, ex:"corbata を受ける定冠詞 la（la azul）。"},
+{s:"UNIDAD 1~10 (A)", n:2, q:"No tengo mi estuche, ¿me ___ un bolígrafo?", o:["dejas","dices","recuerdas"], a:0, ex:"「貸してくれる？」dejar、dejas。"},
+{s:"UNIDAD 1~10 (A)", n:3, q:"A: ¿___ vas a dar este regalo? / B: A Roberto por su cumpleaños.", o:["Quién","Para quién","A quién"], a:2, ex:"dar a 人。「誰に」¿A quién?。"},
+{s:"UNIDAD 1~10 (A)", n:4, q:"Primero pelamos dos o tres patatas, y luego las cortamos a ___ pequeños.", o:["trozos","vasos","quesos"], a:0, ex:"「小さく切る」a trozos pequeños。"},
+{s:"UNIDAD 1~10 (A)", n:5, q:"No me gustan mucho los perros, ¿y ___?", o:["tú","a ti","ti"], a:1, ex:"gustar 構文の前置詞格「君は？」¿y a ti?。"},
+{s:"UNIDAD 1~10 (A)", n:6, q:"A: ¿Qué te ___ este libro? / B: Es muy interesante.", o:["gusta","importa","parece"], a:2, ex:"感想を聞く「どう思う」parecer、parece。"},
+{s:"UNIDAD 1~10 (A)", n:7, q:"A Luis no ___ nada la política, pero a mí sí.", o:["se gusta","la importa","le interesa"], a:2, ex:"interesar 構文、間接目的語 le interesa。"},
+{s:"UNIDAD 1~10 (A)", n:8, q:"¿Quién se levanta más ___, tú o tu hermano?", o:["temprano","enseguida","aburrido"], a:0, ex:"「早く起きる」levantarse temprano。"},
+{s:"UNIDAD 1~10 (A)", n:9, q:"A: ¿Te gusta jugar a las cartas? / B: Sí, ___.", o:["me encanto","me encanta","me gusto"], a:1, ex:"encantar 構文、me encanta。"},
+{s:"UNIDAD 1~10 (A)", n:10, q:"Javier tiene ___ revistas como yo. Siempre las compramos juntos.", o:["tan","tantos","tantas"], a:2, ex:"同等比較（名詞）tantas revistas como。"},
+{s:"UNIDAD 1~10 (A)", n:11, q:"A nosotros nos ___ mucho el judo y ya tenemos el cinturón negro.", o:["gusto","gusta","gustamos"], a:1, ex:"el judo（単数）が主語、gusta。"},
+
+/* ===== 22 - UNIDAD 1~10 ===== */
+{s:"UNIDAD 1~10 (B)", n:1, q:"A: ¿Te gusta hacer senderismo? / B: No, ¿y a ti? / A: A mí ___.", o:["no","también","tampoco"], a:2, ex:"Bが「好きでない（No）」と言ったことへの同意は A mí tampoco（私も〜ない）。"},
+{s:"UNIDAD 1~10 (B)", n:2, q:"A: ¿Quieres salir de copas mañana? / B: Estupendo, ¿___ qué hora quedamos?", o:["a","en","Ø"], a:0, ex:"「何時に会う」a qué hora。"},
+{s:"UNIDAD 1~10 (B)", n:3, q:"Me gusta leer ___ por las mañanas. Me interesa mucho la economía internacional.", o:["divertido","la piscina","el periódico"], a:2, ex:"経済に興味＝el periódico（新聞）を読む。"},
+{s:"UNIDAD 1~10 (B)", n:4, q:"Hacer camping es ___ divertido como dormir en un hotel.", o:["tanto","tan","más"], a:1, ex:"形容詞の同等比較 tan... como。"},
+{s:"UNIDAD 1~10 (B)", n:5, q:"¿Qué planes tienes para el ___ de semana?", o:["sano","fin","zumo"], a:1, ex:"週末 fin de semana。"},
+{s:"UNIDAD 1~10 (B)", n:6, q:"A: ¿___ es la bebida más sana? / B: No sé. Creo que el zumo natural y la leche.", o:["Cuál","Dónde","Tanto"], a:0, ex:"選択肢から特定 ¿Cuál es...?。"},
+{s:"UNIDAD 1~10 (B)", n:7, q:"Dos ___ a la semana practico la natación en una piscina cerca de mi casa.", o:["veces","carnes","tantos"], a:0, ex:"頻度「週2回」dos veces。"},
+{s:"UNIDAD 1~10 (B)", n:8, q:"Hacer senderismo es más ___ que ver un partido de fútbol.", o:["semana","canción","tranquilo"], a:2, ex:"優等比較の形容詞 tranquilo。"},
+{s:"UNIDAD 1~10 (B)", n:9, q:"A Francisco y a Ángeles el fútbol les ___ aburrido.", o:["importa","parece","interesa"], a:1, ex:"parecer + 形容詞「〜に思える」les parece。"},
+{s:"UNIDAD 1~10 (B)", n:10, q:"A: ¿Le das tus CDs a Juan? / B: No, no se los ___.", o:["digo","doy","traigo"], a:1, ex:"dar の活用、se los doy。"},
+{s:"UNIDAD 1~10 (B)", n:11, q:"A: ¿Puedo usar tu ordenador? / B: Sí, ___.", o:["por supuesto","hasta luego","un abrazo"], a:0, ex:"許可への快諾 por supuesto。"},
+
+/* ===== 23 - UNIDAD 1~11 ===== */
+{s:"UNIDAD 1~11 (A)", n:1, q:"A: Estoy cansada. / B: ¿___ no descansas?", o:["Cuándo","Por qué","Cómo"], a:1, ex:"提案「なぜ休まないの」¿Por qué no...?。"},
+{s:"UNIDAD 1~11 (A)", n:2, q:"___ estoy resfriado, me tomo una aspirina y me acuesto.", o:["Cuando","Por qué","Cuándo"], a:0, ex:"「〜のとき」アクセントなし cuando。"},
+{s:"UNIDAD 1~11 (A)", n:3, q:"No me ___ bien. Tengo fiebre y me duele la cabeza.", o:["visto","encuentro","pongo"], a:1, ex:"体調「具合が良くない」encontrarse、me encuentro。"},
+{s:"UNIDAD 1~11 (A)", n:4, q:"Normalmente, el domingo hago senderismo, pero hoy me duelen ___. Por eso, hoy voy a quedarme en casa.", o:["las tazas","los pies","la cabeza"], a:1, ex:"複数の duelen に合うのは los pies（足）。"},
+{s:"UNIDAD 1~11 (A)", n:5, q:"A: ¡___ hambre tengo! / B: ¿Quieres un bocadillo?", o:["Cuál","Ø","Qué"], a:2, ex:"感嘆「なんてお腹がすいた」¡Qué hambre!。"},
+{s:"UNIDAD 1~11 (A)", n:6, q:"Estoy muy ___ porque no encuentro trabajo.", o:["hambre","sueño","preocupada"], a:2, ex:"estar + 形容詞、preocupada（心配して）。"},
+{s:"UNIDAD 1~11 (A)", n:7, q:"A: ¿___? / B: Estoy un poco triste.", o:["Qué te pasa","Qué cansada","Cuántos hay"], a:0, ex:"「どうしたの」¿Qué te pasa?。"},
+{s:"UNIDAD 1~11 (A)", n:8, q:"A: Hola. ¿Hay ___? / B: Sí, estoy yo.", o:["algo","nadie","alguien"], a:2, ex:"「誰かいる？」¿Hay alguien?。"},
+{s:"UNIDAD 1~11 (A)", n:9, q:"A: ¿Te encuentras bien? / B: No, me ___ mucho la garganta.", o:["duele","duelen","dolían"], a:0, ex:"la garganta（単数・現在）me duele。"},
+{s:"UNIDAD 1~11 (A)", n:10, q:"A: ¿Hay algún libro en la estantería? / B: No, no hay ___.", o:["ninguno","alguno","ningún"], a:0, ex:"単独で使う否定代名詞 ninguno。"},
+{s:"UNIDAD 1~11 (A)", n:11, q:"A: ¿Conoces a alguien en Tokio? / B: No, no conozco a ___.", o:["nada","ninguno","nadie"], a:2, ex:"人の否定「誰も〜ない」nadie。"},
+
+/* ===== 24 - UNIDAD 1~11 ===== */
+{s:"UNIDAD 1~11 (B)", n:1, q:"A: ¿Todavía te duele la espalda? / B: No, ya estoy bien. / A: ¡___!", o:["Qué hambre","Qué bien","Quién va"], a:1, ex:"快復を喜ぶ ¡Qué bien!。"},
+{s:"UNIDAD 1~11 (B)", n:2, q:"Mañana tengo que ir al dentista porque me duele ___.", o:["un ojo","una muela","una pierna"], a:1, ex:"歯医者に行く理由＝una muela（奥歯）。"},
+{s:"UNIDAD 1~11 (B)", n:3, q:"Antes de comer, ___ que lavarse las manos con jabón.", o:["hay","tienes","más"], a:0, ex:"一般的義務「〜しなければ」hay que。"},
+{s:"UNIDAD 1~11 (B)", n:4, q:"A: Estoy preocupada. / B: Tienes que ___.", o:["relajarse","relajarte","relajarme"], a:1, ex:"tú への助言、再帰代名詞 te：relajarte。"},
+{s:"UNIDAD 1~11 (B)", n:5, q:"A: ¿Qué hay en el salón? / B: Hay muchas sillas, pero no hay ___ sillón.", o:["algún","ningún","nada"], a:1, ex:"男性名詞の前の否定形容詞 ningún。"},
+{s:"UNIDAD 1~11 (B)", n:6, q:"A: No me gusta mucho limpiar. / B: A mí ___.", o:["tampoco","también","no"], a:0, ex:"否定への同意 A mí tampoco。"},
+{s:"UNIDAD 1~11 (B)", n:7, q:"Esta noche hay un ___ de fútbol muy emocionante. Real Madrid contra F.C. Tokio.", o:["churro","canción","partido"], a:2, ex:"サッカーの試合 partido。"},
+{s:"UNIDAD 1~11 (B)", n:8, q:"Estoy resfriado. Tengo fiebre y un ___ tos.", o:["mucha","poco","poco de"], a:2, ex:"「少しの咳」un poco de tos。"},
+{s:"UNIDAD 1~11 (B)", n:9, q:"Pablo cocina ___ mal como yo. Por eso siempre cenamos en un bar cerca de casa.", o:["tan","tanto","menos"], a:0, ex:"副詞の同等比較 tan mal como。"},
+{s:"UNIDAD 1~11 (B)", n:10, q:"¿Qué es ___ sano, caminar por la montaña o pasear por el parque?", o:["más","tan","tanto"], a:0, ex:"優等比較「より健康的」más sano。"},
+{s:"UNIDAD 1~11 (B)", n:11, q:"Estos pantalones blancos son más ___ que aquellos.", o:["baratos","zapatos","motos"], a:0, ex:"比較できる形容詞 baratos（安い）。"},
+
+/* ===== 25 - UNIDAD 1~12 ===== */
+{s:"UNIDAD 1~12 (A)", n:1, q:"A: ¿Le prestas tu móvil a mi hermano? / B: Lo siento, no puedo. ___ necesito yo.", o:["Se","Lo","Me"], a:1, ex:"móvil を受ける直接目的語 Lo。"},
+{s:"UNIDAD 1~12 (A)", n:2, q:"A: ___, ¿qué vas a hacer este verano? / B: En julio voy a trabajar y en agosto voy a viajar.", o:["Oye","Pronto","Enseguida"], a:0, ex:"親しい呼びかけ Oye（ねえ）。"},
+{s:"UNIDAD 1~12 (A)", n:3, q:"A: ¿Quedan huevos en la ___? / B: No lo sé.", o:["cama","lavadora","nevera"], a:2, ex:"卵がある場所＝nevera（冷蔵庫）。"},
+{s:"UNIDAD 1~12 (A)", n:4, q:"Luis Buñuel, un director de cine muy famoso, ___ en España en 1900.", o:["hizo","fue","nació"], a:2, ex:"「生まれた」nacer の点過去 nació。"},
+{s:"UNIDAD 1~12 (A)", n:5, q:"A: ¿Qué película viste ___? / B: Vi \"Misión Imposible\" de Tom Cruise.", o:["anoche","ya","ahora"], a:0, ex:"点過去 viste と相性が良い anoche（昨夜）。"},
+{s:"UNIDAD 1~12 (A)", n:6, q:"¡Oh no! ¡Tus libros están aquí, pero ___ no!", o:["los míos","mis","mi"], a:0, ex:"所有代名詞「私のもの」los míos。"},
+{s:"UNIDAD 1~12 (A)", n:7, q:"El otro día ___ enfermo y no pude ir a trabajar.", o:["era","estuve","fui"], a:1, ex:"一時的状態の点過去 estuve enfermo。"},
+{s:"UNIDAD 1~12 (A)", n:8, q:"A: ¿De quién son estas llaves? ¿Son tuyas? / B: No, no son ___ mías.", o:["de","Ø","les"], a:1, ex:"所有代名詞は冠詞なしで las mías／son mías。"},
+{s:"UNIDAD 1~12 (A)", n:9, q:"A: ¿A qué hora llegaste ___ casa anoche? / B: A las cuatro de la madrugada.", o:["en","a","por"], a:1, ex:"llegar a casa（到着する）。"},
+{s:"UNIDAD 1~12 (A)", n:10, q:"___ fuimos a la playa con mis amigos e hicimos una barbacoa.", o:["Hoy","Mañana","Ayer"], a:2, ex:"点過去 fuimos に合う Ayer（昨日）。"},
+{s:"UNIDAD 1~12 (A)", n:11, q:"A: ¿Dónde ___ a Carlos? / B: En la fiesta de cumpleaños de Jose María.", o:["pediste","conociste","moriste"], a:1, ex:"「知り合った」conocer の点過去 conociste。"},
+
+/* ===== 26 - UNIDAD 1~12 ===== */
+{s:"UNIDAD 1~12 (B)", n:1, q:"A: ¿Qué ___ ayer después de clase? / B: Nada especial, ¿y tú?", o:["estuvo nublado","te encontraste","hiciste"], a:2, ex:"「何をした」hacer の点過去 hiciste。"},
+{s:"UNIDAD 1~12 (B)", n:2, q:"El director japonés Akira Kurosawa ___ muchos premios por sus películas.", o:["obtuvo","murió","se casó"], a:0, ex:"賞を「獲得した」obtener の点過去 obtuvo。"},
+{s:"UNIDAD 1~12 (B)", n:3, q:"Ayer, en el restaurante, José ___ una ensalada, pollo con patatas y helado de postre.", o:["pide","pedía","pidió"], a:2, ex:"完結した注文（点過去）pidió。"},
+{s:"UNIDAD 1~12 (B)", n:4, q:"A: ¿Es tuyo este perro? / B: Sí, ___ mi padre.", o:["me regaló","lo regaló","me lo regaló"], a:2, ex:"「私にそれをくれた」me lo regaló。"},
+{s:"UNIDAD 1~12 (B)", n:5, q:"A: ¿Cuándo ___ os casasteis? / B: Nos casamos hace cinco años.", o:["Ø","año","llueve"], a:0, ex:"¿Cuándo os casasteis? で完結。余分語不要 Ø。"},
+{s:"UNIDAD 1~12 (B)", n:6, q:"El sábado hice senderismo con Laura y ___ con unos amigos suyos.", o:["nos encontramos","empezamos","supimos"], a:0, ex:"「落ち合った」encontrarse の点過去 nos encontramos。"},
+{s:"UNIDAD 1~12 (B)", n:7, q:"¿Navegas ___ internet a menudo?", o:["con","por","a"], a:1, ex:"navegar por internet（ネットを見る）。"},
+{s:"UNIDAD 1~12 (B)", n:8, q:"Cuando me duelen ___ voy al dentista.", o:["los bancos","las muelas","los bomberos"], a:1, ex:"歯科に行く＝las muelas（奥歯）が痛い。"},
+{s:"UNIDAD 1~12 (B)", n:9, q:"Soy ___ y no tengo hermanos, pero tengo muchos primos.", o:["bufanda","hijo único","fiesta grande"], a:1, ex:"兄弟がいない＝hijo único（一人っ子）。"},
+{s:"UNIDAD 1~12 (B)", n:10, q:"Tengo que ir a comprar una ___ de vino para Luis. Mañana voy a ir a una fiesta en su casa.", o:["barra","sartén","botella"], a:2, ex:"ワインは una botella（1本）。"},
+{s:"UNIDAD 1~12 (B)", n:11, q:"Camarero, una ___ de espaguetis, por favor.", o:["ración","corbata","nariz"], a:0, ex:"飲食店での「一人前」una ración。"},
+
+/* ===== 27 - 時制総合 ===== */
+{s:"時制総合 (1~12)", n:1, q:"Antes siempre ___ al trabajo en bicicleta, pero ahora ___ en coche.", o:["íbamos...vamos","estábamos...vamos","vamos...íbamos"], a:0, ex:"過去の習慣（線過去）íbamos と現在 vamos。"},
+{s:"時制総合 (1~12)", n:2, q:"A: ¿Has visto el coche nuevo de Isabel? / B: ¡Qué me dices! ¿Isabel ya ___?", o:["se sienta","conduce","se quita"], a:1, ex:"「もう運転する？」conducir、conduce。"},
+{s:"時制総合 (1~12)", n:3, q:"Pepe y yo ___ escuchando música en mi casa.", o:["estamos","somos","tenemos"], a:0, ex:"現在進行形は estar + 現在分詞、estamos。"},
+{s:"時制総合 (1~12)", n:4, q:"A: ¿Qué estáis haciendo? / B: Estamos ___ una cola en el parque.", o:["bebiendo","corriendo","leyendo"], a:1, ex:"公園で「ジョギング中」corriendo（una cola＝列…ここでは走る動作）。"},
+{s:"時制総合 (1~12)", n:5, q:"A: ¿Dónde está tu abuelo? / B: Está ___ a cartas con sus amigos en el Centro de Cultura.", o:["comiendo","pintando","jugando"], a:2, ex:"jugar a cartas（トランプをする）の進行形 jugando。"},
+{s:"時制総合 (1~12)", n:6, q:"A: Pablo, ¿___ ya los deberes? / B: No, todavía no.", o:["terminabas","has terminado","terminas"], a:1, ex:"ya/todavía no と現在完了 has terminado。"},
+{s:"時制総合 (1~12)", n:7, q:"A: ¿___ gazpacho alguna vez? / B: Sí, la semana pasada en casa de unos amigos españoles.", o:["Has comido","Comías","Estás comiendo"], a:0, ex:"経験「〜したことある？」現在完了 Has comido。"},
+{s:"時制総合 (1~12)", n:8, q:"Hace dos años, cuando vivía en Japón, ___ la ciudad de Kioto. Es una ciudad muy bonita.", o:["visité","visitaba","visito"], a:0, ex:"完結した一度の行為（点過去）visité。"},
+{s:"時制総合 (1~12)", n:9, q:"De pequeño, Luis ___ en Australia con sus abuelos.", o:["vivía","está viviendo","ha vivido"], a:0, ex:"子供の頃の継続的状態（線過去）vivía。"},
+{s:"時制総合 (1~12)", n:10, q:"Estoy preocupada. Son las once de la mañana y tu padre todavía ___.", o:["ha dormido","dormía","está durmiendo"], a:2, ex:"今まさに「まだ寝ている」進行形 está durmiendo。"},
+{s:"時制総合 (1~12)", n:11, q:"¿A qué hora ___ esta mañana?", o:["has levantado","te has levantado","te estás levantando"], a:1, ex:"今朝の出来事＝現在完了＋再帰 te has levantado。"},
+
+/* ===== 28 - UNIDAD 1~12 ===== */
+{s:"UNIDAD 1~12 (C)", n:1, q:"Esta mañana ___ la ropa antes de salir con mis amigos.", o:["estoy lavando","lavo","he lavado"], a:2, ex:"今朝（今日内の完了）he lavado。"},
+{s:"UNIDAD 1~12 (C)", n:2, q:"A: ¿Te gusta el café con leche? / B: Sí, ___ gusta mucho.", o:["me lo","me","lo me"], a:1, ex:"gustar 構文の間接目的語 me gusta。"},
+{s:"UNIDAD 1~12 (C)", n:3, q:"Estoy muy ___ porque hoy tengo un examen de inglés muy difícil.", o:["nervioso","duele","miedo"], a:0, ex:"estar + 形容詞 nervioso（緊張して）。"},
+{s:"UNIDAD 1~12 (C)", n:4, q:"A: Tengo mucho ___. / B: ¿A qué hora te acostaste anoche?", o:["sueño","tos","estómago"], a:0, ex:"tener sueño（眠い）。"},
+{s:"UNIDAD 1~12 (C)", n:5, q:"A: Me duele muchísimo la cabeza. / B: Tienes que ir al médico ___.", o:["antes","cómodo","enseguida"], a:2, ex:"「すぐに」enseguida。"},
+{s:"UNIDAD 1~12 (C)", n:6, q:"En Navidad ___ pollo con patatas y bebimos champán.", o:["comimos","comemos","comíamos"], a:0, ex:"bebimos と並ぶ点過去 comimos。"},
+{s:"UNIDAD 1~12 (C)", n:7, q:"Pepe me gusta mucho y quiero ___ con él.", o:["casarme","decirme","traerme"], a:0, ex:"casarse con（結婚する）casarme。"},
+{s:"UNIDAD 1~12 (C)", n:8, q:"A: ¿Qué haces ___ tienes gripe? / B: Me tomo una aspirina y descanso.", o:["estupendo","cuando","Ø"], a:1, ex:"「〜のとき」cuando。"},
+{s:"UNIDAD 1~12 (C)", n:9, q:"A: ¿A quién le dejas estos libros? / B: No ___ dejo a nadie.", o:["los se","le los","se los"], a:2, ex:"間接+直接の語順 se los（le+los→se los）。"},
+{s:"UNIDAD 1~12 (C)", n:10, q:"Luis hace deporte todos los días ___ estar en forma.", o:["por","en","para"], a:2, ex:"目的「〜するために」para + 不定詞。"},
+{s:"UNIDAD 1~12 (C)", n:11, q:"A: No conozco a ___ político francés, ¿y tú? / B: Yo tampoco conozco a ___.", o:["algún...ningún","ningún...ninguno","algún...ninguno"], a:1, ex:"否定文 ningún + 名詞、単独 ninguno。"},
+
+/* ===== 29 - UNIDAD 1~12 ===== */
+{s:"UNIDAD 1~12 (D)", n:1, q:"Siempre ___ la televisión después de cenar.", o:["veo","sirvo","puedo"], a:0, ex:"テレビを見る ver、veo。"},
+{s:"UNIDAD 1~12 (D)", n:2, q:"La cafetería ___ en la séptima planta del hospital.", o:["está","es","fue"], a:0, ex:"場所の所在は estar、está。"},
+{s:"UNIDAD 1~12 (D)", n:3, q:"La lavadora sirve ___ lavar la ropa.", o:["a","para","por"], a:1, ex:"servir para（〜に役立つ）。"},
+{s:"UNIDAD 1~12 (D)", n:4, q:"Ana ___ limpiando su habitación porque esta tarde tiene una visita.", o:["es","está","era"], a:1, ex:"現在進行形 estar + 現在分詞、está。"},
+{s:"UNIDAD 1~12 (D)", n:5, q:"A: ¿___ te encuentras? / B: Tengo fiebre y me duele la cabeza.", o:["Qué","Cómo","Por qué"], a:1, ex:"体調を聞く ¿Cómo te encuentras?。"},
+{s:"UNIDAD 1~12 (D)", n:6, q:"El ___ me bañé en el mar con mis primos. Nos lo pasamos muy bien.", o:["anoche","ayer","otro día"], a:2, ex:"定冠詞 el を伴う時間表現 el otro día（先日）。"},
+{s:"UNIDAD 1~12 (D)", n:7, q:"El verano pasado estuve en Mallorca. Comimos ensaimada y me ___.", o:["encantó","avión","casó"], a:0, ex:"encantar の点過去 me encantó（とても気に入った）。"},
+{s:"UNIDAD 1~12 (D)", n:8, q:"A: Mañana vamos a subir a la torre Tokyo Skytree. / B: ¡___!", o:["Un beso","Estupendo","Anoche"], a:1, ex:"「すごい！いいね！」¡Estupendo!。"},
+{s:"UNIDAD 1~12 (D)", n:9, q:"A: En verano voy a ir a China dos semanas. / B: ¡___!", o:["Qué sano","Enseguida","Buen viaje"], a:2, ex:"旅行する人に ¡Buen viaje!（良い旅を）。"},
+{s:"UNIDAD 1~12 (D)", n:10, q:"A: ¿Te ___ los dientes esta mañana? / B: No. Me los voy a lavar después de comer.", o:["has lavado","lavas","estás lavando"], a:0, ex:"今朝の完了＋再帰 te has lavado。"},
+{s:"UNIDAD 1~12 (D)", n:11, q:"No puedo entrar en casa porque no ___ la llave.", o:["pido","me visto","encuentro"], a:2, ex:"「鍵が見つからない」no encuentro。"},
+];
+
+
+/* ================= APP LOGIC ================= */
+const $ = id => document.getElementById(id);
+
+// Build ordered list of unique sections (preserve first-appearance order)
+const SECTIONS = [];
+DATA.forEach(d=>{ if(!SECTIONS.includes(d.s)) SECTIONS.push(d.s); });
+
+let pool=[], idx=0, score=0, answered=false, record=[];
+
+function buildHome(){
+  const cats=$("cats");
+  cats.innerHTML="";
+  const full=document.createElement("button");
+  full.className="cat full";
+  full.innerHTML=`<span class="label">全範囲（通し）<small>全 ${DATA.length} 問・全セクションからランダム出題</small></span><span class="count">${DATA.length}問</span>`;
+  full.onclick=()=>start(null,"全範囲（通し）");
+  cats.appendChild(full);
+  SECTIONS.forEach(sec=>{
+    const n=DATA.filter(d=>d.s===sec).length;
+    const b=document.createElement("button");
+    b.className="cat";
+    b.innerHTML=`<span class="label">${sec}<small>${n}問</small></span><span class="count">${n}問</span>`;
+    b.onclick=()=>start(sec,sec);
+    cats.appendChild(b);
+  });
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function start(sec,name){
+  pool = sec ? DATA.filter(d=>d.s===sec) : DATA.slice();
+  pool = shuffle(pool.slice());
+  idx=0;score=0;record=[];
+  $("scopeName").textContent=name;
+  $("home").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  $("scoreText").textContent="0";
+  window.scrollTo(0,0);
+  render();
+}
+
+function render(){
+  answered=false;
+  const q=pool[idx], total=pool.length;
+  $("barFill").style.width=(idx/total*100)+"%";
+  $("progText").textContent=`第 ${idx+1} 問 / 全 ${total} 問`;
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent = idx===total-1 ? "結果を見る →" : "次の問題 →";
+
+  // show blank as a styled marker
+  const qhtml = q.q.replace(/___/g,'<span class="blank">＿＿</span>');
+  const keys=["a","b","c","d"];
+  const opts=q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${keys[i]}</span><span>${o}</span></button>`).join("");
+
+  $("card").innerHTML=`
+    <span class="qtag">${q.s}</span>
+    <p class="qtext"><span class="qnum">${q.n}.</span>${qhtml}</p>
+    <div class="opts" id="opts">${opts}</div>
+    <div id="exSlot"></div>`;
+
+  document.querySelectorAll(".opt").forEach(btn=>{btn.onclick=()=>choose(parseInt(btn.dataset.i,10));});
+}
+
+function choose(i){
+  if(answered)return;
+  answered=true;
+  const q=pool[idx], correct=q.a, ok=i===correct;
+  if(ok){score++;$("scoreText").textContent=score;}
+  record.push({q:q.q,n:q.n,s:q.s,ok,picked:q.o[i],correct:q.o[correct],key:["a","b","c","d"][correct]});
+
+  const keys=["a","b","c","d"];
+  document.querySelectorAll(".opt").forEach(btn=>{
+    const bi=parseInt(btn.dataset.i,10);
+    btn.disabled=true;
+    if(bi===correct)btn.classList.add("correct");
+    else if(bi===i)btn.classList.add("wrong");
+    else btn.classList.add("dim");
+  });
+  $("exSlot").innerHTML=`<div class="explain"><span class="verdict ${ok?'ok':'no'}">${ok?'¡Correcto! 正解':'Incorrecto 不正解'}　正解は ${keys[correct]}）${q.correct}</span>${q.ex}</div>`;
+  $("nextBtn").disabled=false;
+}
+
+$("nextBtn").onclick=()=>{ if(idx<pool.length-1){idx++;render();window.scrollTo({top:0,behavior:"smooth"});} else showResult(); };
+$("backBtn").onclick=()=>{ $("quiz").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo(0,0); };
+
+function showResult(){
+  $("barFill").style.width="100%";
+  const total=pool.length, pct=Math.round(score/total*100);
+  let grade,gcol;
+  if(pct>=90){grade="¡Excelente! 文句なしの仕上がりです。";gcol="var(--correct)";}
+  else if(pct>=70){grade="¡Muy bien! あと少し、間違えた所を見直しましょう。";gcol="var(--oro-d)";}
+  else if(pct>=50){grade="基礎は入っています。解説を読んで復習を。";gcol="var(--oro-d)";}
+  else{grade="¡Ánimo! まずは各 UNIDAD の要点から固めましょう。";gcol="var(--rojo)";}
+
+  const C=2*Math.PI*52, off=C*(1-pct/100);
+  const wrong=record.filter(r=>!r.ok);
+  const reviewHTML = wrong.length===0
+    ? `<div class="rrow"><span class="ic ok">✓</span><span>全問正解です。¡Perfecto!</span></div>`
+    : wrong.map(r=>`<div class="rrow"><span class="ic no">✕</span><span><b style="color:var(--ink)">[${r.s} ${r.n}]</b> ${r.q.replace(/___/g,'＿＿')}<br><span style="color:var(--muted)">あなた：${r.picked}</span><br><span style="color:var(--correct)">正解：${r.key}）${r.correct}</span></span></div>`).join("");
+
+  $("resultCard").innerHTML=`
+    <svg class="ring" width="124" height="124" viewBox="0 0 124 124">
+      <circle cx="62" cy="62" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
+      <circle cx="62" cy="62" r="52" fill="none" stroke="${gcol}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 62 62)" style="transition:stroke-dashoffset 1s ease"/>
+      <text x="62" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="${gcol}" font-family="Zen Kaku Gothic New">${pct}%</text>
+    </svg>
+    <h2>Resultado</h2>
+    <div class="rscore">全 ${total} 問中 <b style="color:var(--rojo);font-size:18px">${score}</b> 問正解（${$("scopeName").textContent}）</div>
+    <div class="grade" style="color:${gcol}">${grade}</div>
+    <div class="review"><h3>${wrong.length>0?"復習ポイント（間違えた問題）":"復習ポイント"}</h3>${reviewHTML}</div>
+    <div class="actions">
+      <button class="next" id="retryBtn">同じ範囲をもう一度</button>
+      <button class="btn-ghost" id="homeBtn">範囲を選び直す</button>
+    </div>`;
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  window.scrollTo(0,0);
+  $("retryBtn").onclick=()=>start(currentSec(),$("scopeName").textContent);
+  $("homeBtn").onclick=()=>{$("result").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo(0,0);};
+}
+
+function currentSec(){const name=$("scopeName").textContent;return name==="全範囲（通し）"?null:name;}
+
+buildHome();
+
+/* ===== PWA: register service worker ===== */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(err=>{
+      console.log("SW registration skipped/failed:",err);
+    });
+  });
+}
+</script>
+</body>
+</html>
